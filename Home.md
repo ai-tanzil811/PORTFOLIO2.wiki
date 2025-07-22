@@ -1,92 +1,102 @@
+# 💡 Core Features
 
-## 💡 Core Features
-
-### 1. Animated Circuit Patterns
+## 1. Animated Circuit Patterns
 
 The header includes an SVG-based circuit pattern that animates continuously, creating a dynamic cyberpunk aesthetic. The animation uses several techniques:
 
-- SVG paths with `stroke-dasharray` and `stroke-dashoffset` for line animations
-- CSS keyframe animations for pulsing nodes
-- Data flow animations that simulate information transfer
+- SVG paths with `stroke-dasharray` and `stroke-dashoffset` for line animations  
+- CSS keyframe animations for pulsing nodes  
+- Data flow animations that simulate information transfer  
 
-### 2. Interactive UI Elements
+## 2. Interactive UI Elements
 
-- **Custom cursor**: Follows mouse movement with scaling effects on interactive elements
-- **Hover effects**: All interactive elements have custom hover states
-- **Modals**: Tech stack and GitHub stats displayed in modal dialogs
-- **Social media links**: Animated contact buttons with hover effects
+- **Custom cursor**: Follows mouse movement with scaling effects on interactive elements  
+- **Hover effects**: All interactive elements have custom hover states  
+- **Modals**: Tech stack and GitHub stats displayed in modal dialogs  
+- **Social media links**: Animated contact buttons with hover effects  
 
-### 3. Responsive Design
+## 3. Responsive Design
 
 The portfolio is fully responsive with specific optimizations for:
 - Desktop (1200px+)
-- Tablet (768px - 1199px)
+- Tablet (768px – 1199px)
 - Mobile (767px and below)
 
 A mobile menu appears on smaller screens with a hamburger toggle.
 
-### 4. GitHub Stats Integration
+## 4. GitHub Stats Integration
 
 Live GitHub statistics are displayed through the GitHub Stats API, showing:
-- Contribution metrics
-- Language usage breakdown
-- Repository information
+- Contribution metrics  
+- Language usage breakdown  
+- Repository information  
 
-## 🔧 Technical Implementation
+---
 
-### HTML Structure
+# 🔧 Technical Implementation
+
+## HTML Structure
 
 The HTML is organized semantically with:
-- `<header>` for the navigation and site header
-- `<section>` for main content areas
-- `<div>` with appropriate class names for component structure
-- Modal dialogs for expandable content
+- `<header>` for the navigation and site header  
+- `<section>` for main content areas  
+- `<div>` with appropriate class names for component structure  
+- Modal dialogs for expandable content  
 
-### CSS Architecture
+## CSS Architecture
 
 The CSS follows a component-based approach with:
-- CSS variables for consistent theming
-- Responsive breakpoints using media queries
-- Animation definitions through `@keyframes`
-- BEM-inspired naming conventions
+- CSS variables for consistent theming  
+- Responsive breakpoints using media queries  
+- Animation definitions through `@keyframes`  
+- BEM-inspired naming conventions  
 
-### JavaScript Functionality
+## JavaScript Functionality
 
 JavaScript handles:
-- Interactive animations using GSAP
-- Modal dialog functionality
-- Custom cursor behavior
-- Mobile menu toggle
-- Parallax effects
-- Window resize handling
+- Interactive animations using GSAP  
+- Modal dialog functionality  
+- Custom cursor behavior  
+- Mobile menu toggle  
+- Parallax effects  
+- Window resize handling  
 
-## 🎨 Customization Guide
+---
 
-### Changing the Color Scheme
+# 🎨 Customization Guide
+
+## Changing the Color Scheme
 
 The site uses CSS variables for easy color customization:
 
 ```css
-:root { 
+:root {
   --cyber-green: #00E15C;          /* Primary accent color */
   --cyber-green-dark: #02863a;     /* Darker shade for depth */
   --cyber-green-light: #72F9A1;    /* Lighter shade for highlights */
   --cyber-green-glow: rgba(0, 225, 92, 0.7); /* Glow effect color */
 }
+```
 
-To change to a different color scheme (e.g., cyberpunk red), modify these variables:
+To switch to a red cyberpunk scheme:
 
-:root { 
-  --cyber-green: #E10036;          /* Red accent */
-  --cyber-green-dark: #86022A;     /* Darker red */
-  --cyber-green-light: #F97289;    /* Light red */
-  --cyber-green-glow: rgba(225, 0, 54, 0.7); /* Red glow */
+```css
+:root {
+  --cyber-green: #E10036;          
+  --cyber-green-dark: #86022A;     
+  --cyber-green-light: #F97289;    
+  --cyber-green-glow: rgba(225, 0, 54, 0.7); 
 }
-Adding New Tech Stack Items
+```
+
+## Adding New Tech Stack Items
+
 To add new technologies to your stack:
 
-Locate the tech-grid section in index.html
-Add a new cyber-chip span within the appropriate category:
+1. Locate the `tech-grid` section in `index.html`  
+2. Add a new `.cyber-chip` inside the appropriate category panel:
+
+```html
 <div class="cyber-panel">
   <h3>LANGUAGES</h3>
   <div class="tech-items">
@@ -94,31 +104,31 @@ Add a new cyber-chip span within the appropriate category:
     <span class="cyber-chip">New Language</span>
   </div>
 </div>
+```
 
-<div class="cyber-panel">
-  <h3>LANGUAGES</h3>
-  <div class="tech-items">
-    <!-- Existing chips -->
-    <span class="cyber-chip">New Language</span>
-  </div>
+## Updating Profile Information
 
-Updating Profile Information
-To update your personal info:
+- Edit text in the `.controller-box-content` section  
+- Replace profile images in `.banner-main-img`  
+- Update links in `.controller-icons-main`  
 
-Edit the text in the controller-box-content section
-Replace profile images in the banner-main-img section
-Update social media links in the controller-icons-main section
-✨ Animation System
-Circuit Animation
-The circuit animation system consists of:
+---
 
-Base Grid: Hexagonal pattern using SVG <pattern>
-Lines: SVG paths with stroke-dasharray that animate using CSS
-Nodes: Circular elements that pulse using CSS animations
-Data Pulses: Elements that travel along paths to simulate data flow
-Key Animation Definitions
+# ✨ Animation System
 
-</div>@keyframes line-dash {
+## Circuit Animation
+
+The system consists of:
+
+- **Base Grid**: Hexagonal SVG pattern  
+- **Lines**: Animated with `stroke-dasharray`  
+- **Nodes**: Pulse using CSS animations  
+- **Data Pulses**: Simulated with traveling elements  
+
+### Key CSS Animations
+
+```css
+@keyframes line-dash {
   from { stroke-dashoffset: 0; }
   to { stroke-dashoffset: 500; }
 }
@@ -134,69 +144,95 @@ Key Animation Definitions
   80% { opacity: 1; r: 4; }
   100% { opacity: 0; r: 2; transform: translateX(800px); }
 }
+```
 
-📱 Responsive Design
-Breakpoints
-The site uses the following breakpoints:
+---
 
-1600px+: Full desktop experience
-1200px - 1599px: Large screens with minor adjustments
-992px - 1199px: Small desktop and tablet (landscape)
-768px - 991px: Tablet (portrait)
-480px - 767px: Mobile (landscape)
-Under 480px: Mobile (portrait)
-Mobile Menu
-On screens smaller than 768px, the navigation transforms into a mobile menu with:
+# 📱 Responsive Design
 
-Hamburger toggle button
-Full-screen overlay menu
-Animated open/close transitions
-Touch-friendly tap targets
-⚡ Performance Optimization
-Image Optimization
-Use compressed images in modern formats (WebP when possible)
-Properly size images for their display dimensions
-Use lazy loading for off-screen images
-CSS Optimization
-Group media queries
-Use shorthand properties
-Optimize animation performance with GPU acceleration
-Minimize nesting of selectors
-JavaScript Optimization
-Debounce resize event handlers
-Use passive event listeners for scroll events
-Minimize DOM manipulations
-Leverage requestAnimationFrame for animations
-🔍 Troubleshooting
-Common Issues
-SVG animations not working
+## Breakpoints
 
-Ensure your browser supports CSS animations
-Check for CSS conflicts in custom implementations
-Mobile menu not appearing
+- **1600px+**: Full desktop experience  
+- **1200px – 1599px**: Large screens  
+- **992px – 1199px**: Small desktop / tablets  
+- **768px – 991px**: Portrait tablets  
+- **480px – 767px**: Landscape mobile  
+- **<480px**: Portrait mobile  
 
-Verify the JavaScript is loading correctly
-Check for console errors
-GitHub stats not loading
+## Mobile Menu
 
-GitHub API may have rate limits
-Check network connectivity
-Verify username is correct
-Debugging Tips
-Use browser developer tools to inspect elements
-Check the console for JavaScript errors
-Test with browser rendering visualizations enabled
-🌐 Browser Compatibility
-The portfolio has been tested and works on:
+For screens under 768px:
 
-Chrome 80+
-Firefox 75+
-Safari 13+
-Edge 80+
-Opera 67+
-Mobile browsers:
+- Hamburger toggle  
+- Fullscreen overlay menu  
+- Animated transitions  
+- Touch-optimized tap targets  
 
-Chrome for Android
-Safari for iOS 13+
-<p align="center"> <b>Cyberpunk Portfolio</b><br> <i>Documentation maintained by <a href="https://github.com/ai-tanzil811">ai-tanzil811</a></i> </p> ```
-This WIKI.md file provides comprehensive documentation for your cyberpunk portfolio website. It covers all aspects of the project from structure to implementation details, with helpful code examples and troubleshooting tips. The wiki maintains the cyberpunk aesthetic with appropriate emoji headers and formatting while providing valuable technical information for anyone who wants to understand or modify the codebase.
+---
+
+# ⚡ Performance Optimization
+
+## Image Optimization
+
+- Use compressed modern formats (WebP)
+- Properly size images
+- Lazy load off-screen images
+
+## CSS Optimization
+
+- Group media queries  
+- Use shorthand properties  
+- Use GPU-accelerated animations  
+- Limit selector nesting  
+
+## JavaScript Optimization
+
+- Debounce `resize` handlers  
+- Use `passive` listeners for scroll  
+- Minimize DOM manipulations  
+- Use `requestAnimationFrame` for animations  
+
+---
+
+# 🔍 Troubleshooting
+
+## Common Issues & Fixes
+
+### ❌ SVG Animations Not Working
+- Ensure browser supports CSS animations  
+- Look for CSS conflicts  
+
+### ❌ Mobile Menu Missing
+- Confirm JavaScript is loading  
+- Check browser console  
+
+### ❌ GitHub Stats Not Loading
+- GitHub API might be rate-limited  
+- Ensure proper network and username  
+
+## Debugging Tips
+
+- Use browser developer tools  
+- Inspect console logs  
+- Enable rendering visualizations  
+
+---
+
+# 🌐 Browser Compatibility
+
+Tested on:
+
+- Chrome 80+  
+- Firefox 75+  
+- Safari 13+  
+- Edge 80+  
+- Opera 67+  
+
+Mobile:
+
+- Chrome for Android  
+- Safari for iOS 13+  
+
+---
+
+<p align="center"><b>Cyberpunk Portfolio</b><br><i>Documentation maintained by <a href="https://github.com/ai-tanzil811">ai-tanzil811</a></i></p>
